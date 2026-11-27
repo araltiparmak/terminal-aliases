@@ -18,7 +18,7 @@ alias cc="claude"
 alias ccs="claude --model sonnet"
 alias ccf="open ~/.claude/"
 alias cs="open -e ~/.claude/settings.json"
-alias us="$HOME/$DEV_FOLDER/claude-harness/scripts/update.sh"  # pull claude-harness, private-skills and Matt Pocock's skills, link into ~/.claude/skills
+alias us="$HOME/$DEV_FOLDER/claude-harness/scripts/update/update.sh"  # pull claude-harness, private-skills and Matt Pocock's skills, link into ~/.claude/skills
 
 # git
 alias add="git add ."
