@@ -119,8 +119,8 @@ alias mt="make test"
 # misc
 alias bu='brew update && brew upgrade && brew autoremove && brew cleanup'
 
-# react scaffold — scaffolds ~/dev/<name>; the script lives in claude-harness's react-app skill
-alias cra="$HOME/$DEV_FOLDER/claude-harness/skills/dev/react-app/cra.sh"
+# react scaffold — scaffolds ~/dev/<name> (see scripts/cra.sh)
+alias cra="$REPO_PATH/scripts/cra.sh"
 
 mc() {
     mkdir -p -- "$1" && cd -- "$1"
