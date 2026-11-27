@@ -63,7 +63,7 @@ source PATH_TO_REPO/aliases
 cra my-new-app
 ```
 
-See `scripts/cra.sh` for details, or run `cra --help`.
+The script lives in the `react-app` skill of [claude-harness](https://github.com/araltiparmak/claude-harness) at `skills/dev/react-app/cra.sh`, so clone that repo to `~/dev/claude-harness` too. Run `cra --help` for details.
 
 ## 📜 License
 
