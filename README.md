@@ -42,7 +42,7 @@ source PATH_TO_REPO/aliases
 ## Available Categories
 
 - **General**: Navigate directories, edit config files
-- **Claude**: Launch Claude Code, update skills (`us`)
+- **Claude**: Launch Claude Code, update skills (`us`), work report (`worklog`), trim what loads into Claude's context (`eliminate`)
 - **Git**: Streamline your git workflow
 - **Package Managers**: Run yarn/npm/pnpm commands faster
 - **Terraform / Terragrunt**: Infrastructure as code shortcuts
@@ -65,6 +65,16 @@ cra my-new-app
 ```
 
 The script lives in the `react-app` skill of [claude-harness](https://github.com/araltiparmak/claude-harness) at `skills/dev/react-app/cra.sh`, so clone that repo to `~/dev/claude-harness` too. Run `cra --help` for details.
+
+## Claude Code helpers (`us`, `worklog`, `eliminate`)
+
+These aliases run scripts from [claude-harness](https://github.com/araltiparmak/claude-harness), so clone that repo to `~/dev/claude-harness` too.
+
+| Alias | Script | What it does |
+|---|---|---|
+| `us` | `scripts/update/update.sh` | Pulls claude-harness and the other skill repos, and links the skills into `~/.claude/skills` |
+| `worklog` | `skills/worklog/worklog.py report` | Writes this month's report of your Claude Code work and opens it. Add `last-month` or a first day (`YYYY-MM-DD`) for another period |
+| `eliminate` | `skills/eliminate/eliminate.py` | Lists the plugins, MCP servers and skills that load into each session, with their token cost, so you can pick what to remove |
 
 ## 📜 License
 

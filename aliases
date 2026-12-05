@@ -19,7 +19,7 @@ alias ccs="claude --model sonnet"
 alias ccf="open ~/.claude/"
 alias cs="open -e ~/.claude/settings.json"
 alias us="$HOME/$DEV_FOLDER/claude-harness/scripts/update/update.sh"  # pull claude-harness, private-skills and Matt Pocock's skills, link into ~/.claude/skills
-alias worklog="python3 $HOME/.claude/skills/worklog/worklog.py report"  # this month's work report; add last-month or --share
+alias worklog="python3 $HOME/$DEV_FOLDER/claude-harness/skills/worklog/worklog.py report"  # this month's work report; add last-month or a first day YYYY-MM-DD
 alias eliminate="$HOME/$DEV_FOLDER/claude-harness/skills/eliminate/eliminate.py"  # pick unused skills, plugins and MCP servers to take out of Claude's context
 
 # git
