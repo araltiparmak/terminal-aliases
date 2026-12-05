@@ -19,6 +19,8 @@ alias ccs="claude --model sonnet"
 alias ccf="open ~/.claude/"
 alias cs="open -e ~/.claude/settings.json"
 alias us="$HOME/$DEV_FOLDER/claude-harness/scripts/update/update.sh"  # pull claude-harness, private-skills and Matt Pocock's skills, link into ~/.claude/skills
+alias worklog="python3 $HOME/.claude/skills/worklog/worklog.py report"  # this month's work report; add last-month or --share
+alias eliminate="$HOME/$DEV_FOLDER/claude-harness/skills/eliminate/eliminate.py"  # pick unused skills, plugins and MCP servers to take out of Claude's context
 
 # git
 alias add="git add ."
@@ -26,6 +28,7 @@ alias gi="git init"
 alias gs="git status"
 alias gf="git fetch"
 alias gp="git pull"
+alias gps="git push"
 alias gl="git clone"
 alias gc="git commit"
 alias gca="git commit --amend --no-edit"
@@ -46,12 +49,6 @@ alias yf="yarn format"
 alias ni="npm i"
 alias ns="npm run start"
 
-# bun
-alias bi="bun install"
-alias bs="bun start"
-alias bl="bun lint"
-alias bf="bun format"
-
 # pnpm
 alias pi="pnpm install"
 alias pd="pnpm dev"
@@ -68,6 +65,7 @@ alias tv="terraform validate"
 
 # terragrunt
 alias tg="terragrunt"
+alias tgi="terragrunt init"
 alias tgp="terragrunt plan"
 alias tga="terragrunt apply"
 alias tgf="terragrunt hcl fmt"
@@ -116,11 +114,16 @@ alias ml="make lint-fix"
 alias mb="make lint-fix build"
 alias mt="make test"
 
-# misc
-alias bu='brew update && brew upgrade && brew autoremove && brew cleanup'
+# mise
+alias mi="mise install"
+alias mu="mise use"
 
-# react scaffold — scaffolds ~/dev/<name> (see scripts/cra.sh)
-alias cra="$REPO_PATH/scripts/cra.sh"
+# misc
+alias ports="lsof -iTCP -sTCP:LISTEN -n -P"  # which process listens on which port
+alias bu='brew update && brew upgrade && brew autoremove && brew cleanup -s --prune=all && mise upgrade'
+
+# react scaffold — scaffolds ~/dev/<name>; the script lives in claude-harness's react-app skill
+alias cra="$HOME/$DEV_FOLDER/claude-harness/skills/dev/react-app/cra.sh"
 
 mc() {
     mkdir -p -- "$1" && cd -- "$1"

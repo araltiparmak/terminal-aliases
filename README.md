@@ -44,11 +44,12 @@ source PATH_TO_REPO/aliases
 - **General**: Navigate directories, edit config files
 - **Claude**: Launch Claude Code, update skills (`us`)
 - **Git**: Streamline your git workflow
-- **Package Managers**: Run yarn/npm/bun/pnpm commands faster
+- **Package Managers**: Run yarn/npm/pnpm commands faster
 - **Terraform / Terragrunt**: Infrastructure as code shortcuts
 - **Docker**: Manage containers and images quickly
+- **mise**: Install and pin tool versions (`mi`, `mu`)
 - **Java / Gradle**: Common JVM build commands
-- **Special Functions**: `mc` (mkdir + cd), `ij` (open a folder in IntelliJ IDEA, defaults to `.`), `ua` (pull latest aliases and re-source), `bu` (update/upgrade/clean Homebrew)
+- **Special Functions**: `mc` (mkdir + cd), `ij` (open a folder in IntelliJ IDEA, defaults to `.`), `ua` (pull latest aliases and re-source), `bu` (update Homebrew and mise tools, then clean up), `ports` (list processes listening on a port)
 
 ## React Scaffolding (`cra`)
 
@@ -63,7 +64,7 @@ source PATH_TO_REPO/aliases
 cra my-new-app
 ```
 
-See `scripts/cra.sh` for details, or run `cra --help`.
+The script lives in the `react-app` skill of [claude-harness](https://github.com/araltiparmak/claude-harness) at `skills/dev/react-app/cra.sh`, so clone that repo to `~/dev/claude-harness` too. Run `cra --help` for details.
 
 ## 📜 License
 
