@@ -39,6 +39,46 @@ source PATH_TO_REPO/aliases
 # source ~/dev/terminal-aliases/aliases
 ```
 
+## How It Fits Together
+
+Your shell sources `aliases` once at startup; `ua` pulls this repo and sources it again. Most aliases are plain shortcuts. A few run scripts from [claude-harness](https://github.com/araltiparmak/claude-harness), so those need that repo cloned to `~/dev/claude-harness`.
+
+```mermaid
+flowchart LR
+  zshrc["~/.zshrc"] -- "source" --> aliases["<b>aliases</b><br/>this repo"]
+  ua["ua"] -. "git pull +<br/>re-source" .-> aliases
+
+  aliases -- "defines" --> short
+  aliases -- "calls scripts in" --> harness
+
+  subgraph short["Shortcuts"]
+    direction TB
+    s1["git<br/>gs · gp · gps · gm"]
+    s2["packages<br/>pnpm · npm · yarn"]
+    s3["infra<br/>terraform · terragrunt"]
+    s4["tools<br/>docker · mise · make · gradle"]
+  end
+
+  subgraph harness["~/dev/claude-harness"]
+    direction TB
+    cra["<b>cra</b><br/>skills/dev/react-app/cra.sh"]
+    us["<b>us</b><br/>scripts/update/update.sh"]
+    wl["<b>worklog</b><br/>skills/worklog/worklog.py"]
+    el["<b>eliminate</b><br/>skills/eliminate/eliminate.py"]
+  end
+
+  classDef entry fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef core fill:#fef3c7,stroke:#d97706,color:#78350f
+  classDef item fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef ext fill:#dcfce7,stroke:#16a34a,color:#14532d
+  class zshrc,ua entry
+  class aliases core
+  class s1,s2,s3,s4 item
+  class cra,us,wl,el ext
+  style short fill:#94a3b81f,stroke:#94a3b8
+  style harness fill:#22c55e1f,stroke:#16a34a
+```
+
 ## Available Categories
 
 - **General**: Navigate directories, edit config files
