@@ -63,6 +63,7 @@ flowchart LR
     direction TB
     cra["<b>cra</b><br/>skills/dev/react-app/cra.sh"]
     us["<b>us</b><br/>scripts/update/update.sh"]
+    pr["<b>pr-review</b><br/>scripts/pr-review/pr-review.py"]
     wl["<b>worklog</b><br/>skills/worklog/worklog.py"]
     el["<b>eliminate</b><br/>skills/eliminate/eliminate.py"]
   end
@@ -74,7 +75,7 @@ flowchart LR
   class zshrc,ua entry
   class aliases core
   class s1,s2,s3,s4 item
-  class cra,us,wl,el ext
+  class cra,us,pr,wl,el ext
   style short fill:#94a3b81f,stroke:#94a3b8
   style harness fill:#22c55e1f,stroke:#16a34a
 ```
@@ -82,7 +83,7 @@ flowchart LR
 ## Available Categories
 
 - **General**: Navigate directories, edit config files
-- **Claude**: Launch Claude Code, update skills (`us`), work report (`worklog`), trim what loads into Claude's context (`eliminate`)
+- **Claude**: Launch Claude Code, update skills (`us`), review waiting pull requests (`pr-review`), work report (`worklog`), trim what loads into Claude's context (`eliminate`)
 - **Git**: Streamline your git workflow
 - **Package Managers**: Run yarn/npm/pnpm commands faster
 - **Terraform / Terragrunt**: Infrastructure as code shortcuts
@@ -106,13 +107,14 @@ cra my-new-app
 
 The script lives in the `react-app` skill of [claude-harness](https://github.com/araltiparmak/claude-harness) at `skills/dev/react-app/cra.sh`, so clone that repo to `~/dev/claude-harness` too. Run `cra --help` for details.
 
-## Claude Code helpers (`us`, `worklog`, `eliminate`)
+## Claude Code helpers (`us`, `pr-review`, `worklog`, `eliminate`)
 
 These aliases run scripts from [claude-harness](https://github.com/araltiparmak/claude-harness), so clone that repo to `~/dev/claude-harness` too.
 
 | Alias | Script | What it does |
 |---|---|---|
 | `us` | `scripts/update/update.sh` | Pulls claude-harness and the other skill repos, and links the skills into `~/.claude/skills` |
+| `pr-review` | `scripts/pr-review/pr-review.py` | Reviews the open pull requests that wait for you as a code owner and **posts the review or approval from your account**. Add `--dry-run` to only print it, or `start`, `stop`, `status` for the scheduled job |
 | `worklog` | `skills/worklog/worklog.py report` | Writes this month's report of your Claude Code work and opens it. Add `last-month` or a first day (`YYYY-MM-DD`) for another period |
 | `eliminate` | `skills/eliminate/eliminate.py` | Lists the plugins, MCP servers and skills that load into each session, with their token cost, so you can pick what to remove |
 
