@@ -64,8 +64,7 @@ flowchart LR
     cra["<b>cra</b><br/>skills/dev/react-app/cra.sh"]
     us["<b>us</b><br/>scripts/update/update.sh"]
     ar["<b>auto-review</b><br/>scripts/auto-review/auto-review.py"]
-    wl["<b>worklog</b><br/>skills/worklog/worklog.py"]
-    el["<b>eliminate</b><br/>skills/eliminate/eliminate.py"]
+    wl["<b>worklog</b><br/>~/.claude/skills/worklog"]
   end
 
   classDef entry fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -75,7 +74,7 @@ flowchart LR
   class zshrc,ua entry
   class aliases core
   class s1,s2,s3,s4 item
-  class cra,us,ar,wl,el ext
+  class cra,us,ar,wl ext
   style short fill:#94a3b81f,stroke:#94a3b8
   style harness fill:#22c55e1f,stroke:#16a34a
 ```
@@ -83,7 +82,7 @@ flowchart LR
 ## Available Categories
 
 - **General**: Navigate directories, edit config files
-- **Claude**: Launch Claude Code, update skills (`us`), review waiting pull requests (`auto-review`), work report (`worklog`), trim what loads into Claude's context (`eliminate`)
+- **Claude**: Launch Claude Code, update skills (`us`), review waiting pull requests (`auto-review`), work report (`worklog`)
 - **Git**: Streamline your git workflow
 - **Package Managers**: Run yarn/npm/pnpm commands faster
 - **Terraform / Terragrunt**: Infrastructure as code shortcuts
@@ -107,7 +106,7 @@ cra my-new-app
 
 The script lives in the `react-app` skill of [claude-harness](https://github.com/araltiparmak/claude-harness) at `skills/dev/react-app/cra.sh`, so clone that repo to `~/dev/claude-harness` too. Run `cra --help` for details.
 
-## Claude Code helpers (`us`, `auto-review`, `worklog`, `eliminate`)
+## Claude Code helpers (`us`, `auto-review`, `worklog`)
 
 These aliases run scripts from [claude-harness](https://github.com/araltiparmak/claude-harness), so clone that repo to `~/dev/claude-harness` too.
 
@@ -115,8 +114,7 @@ These aliases run scripts from [claude-harness](https://github.com/araltiparmak/
 |---|---|---|
 | `us` | `scripts/update/update.sh` | Pulls claude-harness and the other skill repos, and links the skills into `~/.claude/skills` |
 | `auto-review` | `scripts/auto-review/auto-review.py` | Reviews the open pull requests that wait for you as a code owner and **posts the review or approval from your account**. Add `--dry-run` to only print it, or `start`, `stop`, `status` for the scheduled job |
-| `worklog` | `skills/worklog/worklog.py report` | Writes this month's report of your Claude Code work and opens it. Add `last-month` or a first day (`YYYY-MM-DD`) for another period |
-| `eliminate` | `skills/eliminate/eliminate.py` | Lists the plugins, MCP servers and skills that load into each session, with their token cost, so you can pick what to remove |
+| `worklog` | `~/.claude/skills/worklog/worklog.py report`, which `us` links | Writes this month's report of your Claude Code work and opens it. Add `last-month` or a first day (`YYYY-MM-DD`) for another period |
 
 ## 📜 License
 
